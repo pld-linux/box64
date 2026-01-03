@@ -2,6 +2,7 @@
 %bcond_with	adlink		# target ADLink AmpereAltra device
 %bcond_with	larch64		# target Loongarch64 device
 %bcond_with	lx2160a		# target LX2160A device
+%bcond_with	nvidia_gb10	# target DGX Spark(GB10)
 %bcond_with	odroidn2	# target Odroid N2 device
 %bcond_with	phytium		# target Phytium (D2000 or FT2000/4) device
 %bcond_with	rk3326		# target Rockchip RK3326 device
@@ -10,23 +11,23 @@
 %bcond_with	rpi3		# target Raspberry Pi 3
 %bcond_with	rpi4		# target Raspberry Pi 4
 %bcond_with	rpi5		# target Raspberry Pi 5
-%bcond_with	sd845		# target Snapragon 845 device
-%bcond_with	sd865		# target Snapragon 865 device
-%bcond_with	sd888		# target Snapragon 888 device
-%bcond_with	sd8g2		# target Snapragon 8 Gen 2 device
-%bcond_with	sdoryon1	# target Snapragon Oryon 1 (X1E80100/X1E78100) device
+%bcond_with	sd845		# target Snapdragon 845 device
+%bcond_with	sd865		# target Snapdragon 865 device
+%bcond_with	sd888		# target Snapdragon 888 device
+%bcond_with	sd8g2		# target Snapdragon 8 Gen 2 device
+%bcond_with	sdoryon1	# target Snapdragon Oryon 1 (X1E80100/X1E78100) device
 %bcond_with	tegra_t194	# target Tegra Xavier device
 %bcond_with	tegra_t234	# target Tegra Orin device
 %bcond_with	tegrax1		# target Tegra X1
 
 Summary:	Linux Userspace x86_64 Emulator
 Name:		box64
-Version:	0.3.8
+Version:	0.4.0
 Release:	1
 License:	MIT
 Group:		Applications
 Source0:	https://github.com/ptitSeb/box64/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	b7cacfacbebdac14e7caa412befd34b3
+# Source0-md5:	342a455b8f9ac33fbc6047e20fdf5d0a
 URL:		https://box86.org
 BuildRequires:	cmake >= 3.13
 BuildRequires:	python3
