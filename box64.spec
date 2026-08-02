@@ -23,15 +23,16 @@
 
 Summary:	Linux Userspace x86_64 Emulator
 Name:		box64
-Version:	0.4.2
+Version:	0.4.4
 Release:	1
 License:	MIT
 Group:		Applications
 Source0:	https://github.com/ptitSeb/box64/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	da48e6e405728e9f705cdc78241eb268
+# Source0-md5:	715f5f7babcf5132ed2a29ee59587e92
 URL:		https://box86.org
-BuildRequires:	cmake >= 3.13
-BuildRequires:	python3
+BuildRequires:	cmake >= 3.19
+BuildRequires:	python3 >= 1:3.7
+BuildRequires:	python3-modules >= 1:3.7
 BuildRequires:	rpmbuild(macros) >= 1.605
 ExclusiveArch:	aarch64 ppc64le riscv64
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -46,6 +47,9 @@ Linux systems, like ARM (host system needs to be 64bit little-endian).
 
 %prep
 %setup -q
+
+%{__sed} -i -e 's,#!.*env python3,#!%{__python3},' configurator/build_standalone.py
+%{__sed} -i -e '1 s,#!.*env bash,#!%{__bash},' system/box64-python
 
 %build
 %cmake -B build \
@@ -96,6 +100,8 @@ rm -rf $RPM_BUILD_ROOT
 %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/box64.box64rc
 %attr(755,root,root) %{_bindir}/box64
 %attr(755,root,root) %{_bindir}/box64-bash
+%attr(755,root,root) %{_bindir}/box64-configurator
+%attr(755,root,root) %{_bindir}/box64-python
 %dir /usr/lib/box64-x86_64-linux-gnu
 %attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libcrypto.so.1.0.0
 %attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libcrypto.so.1.1
@@ -112,3 +118,6 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libstdc++.so.5
 %attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libstdc++.so.6
 %attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libunwind.so.8
+%{_desktopdir}/box64-configurator.desktop
+%dir %{_datadir}/box64
+%{_datadir}/box64/sitecustomize.py
