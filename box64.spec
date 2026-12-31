@@ -23,12 +23,12 @@
 
 Summary:	Linux Userspace x86_64 Emulator
 Name:		box64
-Version:	0.4.4
+Version:	0.4.6
 Release:	1
 License:	MIT
 Group:		Applications
 Source0:	https://github.com/ptitSeb/box64/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	715f5f7babcf5132ed2a29ee59587e92
+# Source0-md5:	80498cefb52c05ea49018c48daddf240
 URL:		https://box86.org
 BuildRequires:	cmake >= 3.19
 BuildRequires:	python3 >= 1:3.7
@@ -38,8 +38,10 @@ ExclusiveArch:	aarch64 ppc64le riscv64
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %define		_noautoprov	libcrypto.so libgcc_s.so libmbed.*\\.so libssl.so libstdc\\+\\+.so libpng12.so libunwind.so
-%define		_noautoreqfiles	.*x86_64.* .*/box64-bash
-%define		_noautostrip	.*x86_64.*\\|.*/box64-bash
+%define		_noautoreqfiles	.*x86_64.* .*/box64-bash .*i386.*
+%define		_noautostrip	.*x86_64.*\\|.*/box64-bash\\|.*i386.*
+
+%define		no_install_post_check_so	1
 
 %description
 Box64 lets you run x86_64 Linux programs (such as games) on non-x86_64
@@ -96,28 +98,39 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc README.md docs/{CHANGELOG.md,USAGE.md}
+%{_sysconfdir}/binfmt.d/box32.conf
 %{_sysconfdir}/binfmt.d/box64.conf
 %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/box64.box64rc
 %attr(755,root,root) %{_bindir}/box64
 %attr(755,root,root) %{_bindir}/box64-bash
 %attr(755,root,root) %{_bindir}/box64-configurator
 %attr(755,root,root) %{_bindir}/box64-python
+%dir /usr/lib/box64-i386-linux-gnu
+/usr/lib/box64-i386-linux-gnu/libcrypto.so.1.0.0
+/usr/lib/box64-i386-linux-gnu/libgcc_s.so.1
+/usr/lib/box64-i386-linux-gnu/libpng12.so.0
+/usr/lib/box64-i386-linux-gnu/libssl.so.1.0.0
+/usr/lib/box64-i386-linux-gnu/libstdc++.so.5
+/usr/lib/box64-i386-linux-gnu/libstdc++.so.6
+/usr/lib/box64-i386-linux-gnu/libunwind.so.8
+/usr/lib/box64-i386-linux-gnu/libz.so.1
 %dir /usr/lib/box64-x86_64-linux-gnu
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libcrypto.so.1.0.0
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libcrypto.so.1.1
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libgcc_s.so.1
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libmbedcrypto.so.3
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libmbedcrypto.so.7
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libmbedtls.so.12
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libmbedtls.so.14
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libmbedx509.so.0
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libmbedx509.so.1
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libpng12.so.0
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libssl.so.1.0.0
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libssl.so.1.1
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libstdc++.so.5
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libstdc++.so.6
-%attr(755,root,root) /usr/lib/box64-x86_64-linux-gnu/libunwind.so.8
+/usr/lib/box64-x86_64-linux-gnu/libcrypto.so.1.0.0
+/usr/lib/box64-x86_64-linux-gnu/libcrypto.so.1.1
+/usr/lib/box64-x86_64-linux-gnu/libgcc_s.so.1
+/usr/lib/box64-x86_64-linux-gnu/libmbedcrypto.so.3
+/usr/lib/box64-x86_64-linux-gnu/libmbedcrypto.so.7
+/usr/lib/box64-x86_64-linux-gnu/libmbedtls.so.12
+/usr/lib/box64-x86_64-linux-gnu/libmbedtls.so.14
+/usr/lib/box64-x86_64-linux-gnu/libmbedx509.so.0
+/usr/lib/box64-x86_64-linux-gnu/libmbedx509.so.1
+/usr/lib/box64-x86_64-linux-gnu/libpng12.so.0
+/usr/lib/box64-x86_64-linux-gnu/libssl.so.1.0.0
+/usr/lib/box64-x86_64-linux-gnu/libssl.so.1.1
+/usr/lib/box64-x86_64-linux-gnu/libstdc++.so.5
+/usr/lib/box64-x86_64-linux-gnu/libstdc++.so.6
+/usr/lib/box64-x86_64-linux-gnu/libunwind.so.8
+/usr/lib/box64-x86_64-linux-gnu/libwemeet_unlock_shim.so.1
 %{_desktopdir}/box64-configurator.desktop
 %dir %{_datadir}/box64
 %{_datadir}/box64/sitecustomize.py
