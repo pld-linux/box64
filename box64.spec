@@ -37,7 +37,7 @@ BuildRequires:	rpmbuild(macros) >= 1.605
 ExclusiveArch:	aarch64 ppc64le riscv64
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
-%define		_noautoprov	libcrypto.so libgcc_s.so libmbed.*\\.so libssl.so libstdc\\+\\+.so libpng12.so libunwind.so
+%define		_noautoprov	libcrypto.so libgcc_s.so libmbed.*\\.so libssl.so libstdc\\+\\+.so libpng12.so libunwind.so libwemeet_unlock_shim.so libz.so
 %define		_noautoreqfiles	.*x86_64.* .*/box64-bash .*i386.*
 %define		_noautostrip	.*x86_64.*\\|.*/box64-bash\\|.*i386.*
 
